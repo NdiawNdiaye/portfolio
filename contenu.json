@@ -1,0 +1,180 @@
+{
+  "general": {
+    "nom": "Ndiaw Ndiaye",
+    "initiales": "NN",
+    "badge": "M1 STDV",
+    "titre_onglet": "Ndiaw Ndiaye | Portfolio — Data Analyste & Biostatisticien (M1 STDV)",
+    "photo": "photo.jpg",
+    "pied_de_page": "© 2026–2027 **Ndiaw Ndiaye** — Master 1 Statistique et Données du Vivant (Université de Poitiers)."
+  },
+  "accueil": {
+    "disponibilite": "Recherche de stage • 6 semaines minimum dès Mai 2027 • Mobilité France",
+    "sous_titre": "Étudiant en Master 1 Statistique et Données du Vivant (STDV) à l'Université de Poitiers.",
+    "texte": "Bienvenue sur la page Web de mon ePortfolio ! Il héberge une sélection de mes travaux et de traces de mon parcours durant mes études à l’université de Cheikh Anta Diop de Dakar (Sénégal) et à l’université de Poitiers. Ce ePortfolio vous offre la possibilité de voir de plus près mes méthodes de travail, les moyens mis en œuvre pour la réalisation de mes projets et d’examiner les liens qui se tissent entre mes engagements universitaires et ma vie étudiante. Je vous invite à explorer cette page en espérant que vous aurez une meilleure idée de qui je suis à travers mes travaux et mes écrits."
+  },
+  "a_propos": {
+    "surtitre": "Profil & Vision",
+    "titre": "À propos de moi",
+    "paragraphes": [
+      "Étudiant en **Master 1 Statistique et Données du Vivant (STDV)** à l'Université de Poitiers, j'ai construit mon parcours sur des fondations mathématiques solides acquises lors d'une **Licence en Mathématiques et Informatique** puis d'un **Master 1 en Mathématiques et Applications** à l'Université Cheikh Anta Diop de Dakar.",
+      "Passionné par la ==modélisation statistique appliquée aux données biologiques, médicales et environnementales==, j'allie la compréhension théorique des modèles (inférence, régression généralisée, analyse multivariée) à leur mise en œuvre pratique sous R, Python, SAS et SQL.",
+      "Rigoureux, méthodique et habitué au travail en équipe grâce à mes expériences professionnelles complémentaires, je recherche un **stage d'au moins 6 semaines à partir de mai 2027** afin de contribuer concrètement à l'analyse, au nettoyage et à la valorisation de données scientifiques ou de santé."
+    ],
+    "points_forts": [
+      { "icone": "graduation-cap", "titre": "M1 STDV Poitiers", "texte": "Double cursus Mathématiques & Biostatistique" },
+      { "icone": "code", "titre": "4+ Langages Data", "texte": "R, Python, SQL, SAS & MATLAB" },
+      { "icone": "flask-vial", "titre": "{nb_projets} Projets Majeurs", "texte": "ACP/AFC, Épidémiologie, SQL & Calcul matriciel" }
+    ]
+  },
+  "competences": {
+    "surtitre": "Savoir-faire technique",
+    "titre": "Compétences & Outils",
+    "intro": "Un socle méthodologique complet allant de la préparation des bases de données à la modélisation statistique et à la restitution scientifique.",
+    "cartes": [
+      {
+        "icone": "dna",
+        "titre": "Biostatistique & Analyse",
+        "sous_titre": "Modélisation et interprétation des données du vivant",
+        "principales": ["Modélisation statistique", "Analyse multivariée (ACP, AFC, ACM)", "Régression linéaire & généralisée (Poisson robuste)"],
+        "autres": ["Épidémiologie", "Inférence & Échantillonnage", "Analyse prédictive"]
+      },
+      {
+        "icone": "database",
+        "titre": "Programmation & Bases de données",
+        "sous_titre": "Environnements statistiques, calcul scientifique et SGBD",
+        "principales": ["R (RStudio, FactoMineR, factoextra, R Markdown)", "Python (NumPy, SciPy, pandas, Matplotlib)"],
+        "autres": ["SAS", "SQL & Modélisation (MCD/MPD, Looping)", "MATLAB"]
+      },
+      {
+        "icone": "file-lines",
+        "titre": "Outils & Restitution Scientifique",
+        "sous_titre": "Rédaction académique, tableaux de bord et synthèse visuelle",
+        "principales": [],
+        "autres": ["LaTeX (rapports scientifiques & CV)", "Visualisation de données", "Excel (Tableaux croisés & certification en cours)", "Canva / Infographie"]
+      }
+    ],
+    "langues_titre": "Langues",
+    "langues_sous_titre": "Communication scientifique et environnement international",
+    "langues": [
+      { "nom": "Français", "niveau": "Courant (C2)", "pourcentage": 100 },
+      { "nom": "Wolof", "niveau": "Langue maternelle", "pourcentage": 100 },
+      { "nom": "Anglais", "niveau": "Niveau B1 en cours (lecture scientifique & oral)", "pourcentage": 65 }
+    ]
+  },
+  "projets": {
+    "surtitre": "Réalisations académiques",
+    "titre": "Projets Universitaires & Techniques",
+    "intro": "Sélection de travaux pratiques en analyse multivariée, épidémiologie, ingénierie des bases de données et calcul matriciel.",
+    "liste": [
+      {
+        "titre": "Analyse Statistique Multivariée (ACP & AFC) sous R",
+        "categorie": "Statistique & R",
+        "etiquette": "Statistique & R",
+        "date": "Oct. – Déc. 2026",
+        "etablissement": "Université de Poitiers",
+        "description": "Réalisation d'un rapport reproductible sous RMarkdown portant sur l'exploration et la réduction de dimensionnalité de jeux de données complexes.",
+        "outils": ["R / RStudio", "R Markdown", "FactoMineR", "factoextra", "ACP", "AFC", "Biostatistiques"],
+        "rapport_drive": "https://drive.google.com/file/d/1sJnjATYD7j_25knTB_JVNZJsZzKmpMOc/view",
+        "contexte": "Ce projet consistait à explorer et synthétiser deux jeux de données réels aux structures distinctes : les profils de métabolites de tourbières à sphaignes (moss.txt) pour l'analyse de variables quantitatives continues, et les effectifs de l'enseignement professionnel (fr-en-carto-pro-effectifs.txt) pour l'étude des associations entre variables qualitatives.",
+        "etapes": [
+          "Audit de qualité des données, détection des valeurs aberrantes et traitement méthodologique des valeurs manquantes.",
+          "Réalisation d'une Analyse en Composantes Principales (ACP) normée : choix du nombre d'axes via le critère de Kaiser et l'éboulis des valeurs propres, analyse des contributions et cos² des individus/variables.",
+          "Réalisation d'une Analyse Factorielle des Correspondances (AFC) : test du Khi-deux d'indépendance, étude des profils lignes/colonnes et représentation simultanée.",
+          "Production d'un rapport scientifique reproductible et automatisé en R Markdown intégrant des graphiques haute lisibilité."
+        ],
+        "resume_cv": "Nettoyage de données, traitement des valeurs manquantes, ACP sur tourbières à sphaignes et AFC sous FactoMineR / R Markdown."
+      },
+      {
+        "titre": "Synthèse & Modélisation Épidémiologique (Étude BEH)",
+        "categorie": "Épidémiologie",
+        "etiquette": "Épidémiologie",
+        "date": "Nov. 2026",
+        "etablissement": "Université de Poitiers",
+        "description": "Analyse critique d'une étude transversale issue du Bulletin Épidémiologique Hebdomadaire (BEH) : interprétation des rapports de prévalence estimés par régression de Poisson à variance robuste, évaluation des biais et restitution orale structurée.",
+        "outils": ["Poisson Robuste", "Santé Publique", "BEH"],
+        "rapport_drive": "https://drive.google.com/file/d/1QBeQsH4JkcYragl0lk_gcAPiIWNNtAht/view",
+        "contexte": "Analyse critique et restitution scientifique d'un article épidémiologique transversal issu du Bulletin Épidémiologique Hebdomadaire (BEH) de Santé publique France, portant sur l'identification de facteurs associés à un événement de santé en population générale.",
+        "etapes": [
+          "Analyse du protocole d'enquête transversale, de la population cible et du plan d'échantillonnage.",
+          "Compréhension et interprétation des rapports de prévalence (RP) et intervalles de confiance à 95 % estimés par régression de Poisson à variance robuste (alternative adaptée aux événements fréquents).",
+          "Identification critique des biais potentiels (biais de sélection, biais de mémorisation, facteurs de confusion ajustés).",
+          "Conception d'un support visuel synthétique et présentation orale structurée devant un jury d'enseignants."
+        ],
+        "resume_cv": "Interprétation de régression de Poisson robuste (BEH)."
+      },
+      {
+        "titre": "Conception d'une Base de Données Relationnelle (« Gestion d'Hôtel »)",
+        "categorie": "Bases de Données & Algèbre",
+        "etiquette": "Bases de Données",
+        "date": "Nov. 2026",
+        "etablissement": "Université de Poitiers",
+        "description": "Rédaction du cahier des charges, dictionnaire des données, Modèle Conceptuel (MCD) et Physique (MPD) sous Looping, implémentation de contraintes d'intégrité (CHECK) et requêtes SQL d'exploitation.",
+        "outils": ["SQL", "MCD / MPD", "Looping"],
+        "rapport_drive": "https://drive.google.com/file/d/1qZGYGcNbVXR9_PnFfICehKJQHrp2_mAN/view",
+        "contexte": "Conception intégrale d'un système d'information relationnel destiné à gérer les réservations, chambres, clients, prestations et facturations d'un établissement hôtelier, depuis l'analyse des besoins jusqu'au requêtage SQL.",
+        "etapes": [
+          "Rédaction du cahier des charges fonctionnel et élaboration du dictionnaire des données épuré (règles de gestion, types, domaines).",
+          "Modélisation conceptuelle (MCD) avec définition des entités, associations et cardinalités sous l'outil Looping.",
+          "Transformation vers le Modèle Physique de Données (MPD) normalisé (3FN) et implémentation des contraintes d'intégrité référentielle et domaine (clés primaires/étrangères, clauses CHECK sur les dates et tarifs).",
+          "Écriture de requêtes SQL complexes (jointures multiples, agrégations, sous-requêtes) pour le suivi du taux d'occupation et du chiffre d'affaires."
+        ],
+        "resume_cv": "Conception d'une base de données relationnelle complète (MCD/MPD, SQL)."
+      },
+      {
+        "titre": "Résultant de Polynômes & Algorithmes Numériques Matriciels",
+        "categorie": "Bases de Données & Algèbre",
+        "etiquette": "Calcul Matriciel & Algèbre",
+        "date": "Déc. 2025",
+        "etablissement": "Université Cheikh Anta Diop de Dakar",
+        "description": "Modélisation et résolution de systèmes d'équations polynomiales multivariées via les matrices de Sylvester, élimination de variables et détection de racines communes ; implémentation numérique (Jacobi, QR/Householder, gradient conjugué).",
+        "outils": ["Sylvester", "Python / MATLAB"],
+        "rapport_drive": "https://drive.google.com/file/d/1-ZXFFqaiVAARhTRPq0zvP2_UNnDIPMRz/view",
+        "contexte": "Étude théorique et algorithmique de la résolution de systèmes d'équations polynomiales multivariées par des méthodes d'algèbre linéaire, complétée par l'implémentation d'algorithmes de résolution numérique de systèmes linéaires et valeurs propres.",
+        "etapes": [
+          "Construction des matrices de Sylvester associées à deux polynômes et démonstration du lien entre l'annulation du résultant (déterminant) et l'existence de racines communes.",
+          "Application à l'élimination de variables dans les systèmes polynomiaux multivariés sans résolution explicite préalable.",
+          "Implémentation et analyse de convergence d'algorithmes numériques matriciels : méthode itérative de Jacobi, décomposition QR par réflexions de Householder et méthode du gradient conjugué."
+        ],
+        "resume_cv": "Résolution de systèmes polynomiaux multivariés (matrices de Sylvester) et algorithmes numériques (Jacobi, QR/Householder)."
+      }
+    ]
+  },
+  "parcours": {
+    "surtitre": "Trajectoire",
+    "titre": "Parcours Académique & Expériences",
+    "formation_titre": "Formation Universitaire",
+    "formation": [
+      { "periode": "2026 – 2027 (En cours)", "titre": "Master 1 Statistique et Données du Vivant (STDV)", "lieu": "Université de Poitiers, France", "description": "Biostatistique, analyse multivariée (ACP, AFC, ACM), modèles linéaires et généralisés, épidémiologie, programmation statistique (R, SAS, Python) et bases de données SQL." },
+      { "periode": "2025 – 2026", "titre": "Master 1 Mathématiques et Applications", "lieu": "Université Cheikh Anta Diop de Dakar (UCAD)", "description": "Analyse numérique matricielle, calcul formel, probabilités approfondies et modélisation mathématique." },
+      { "periode": "2024 – 2025", "titre": "Licence Mathématiques et Informatique", "lieu": "Université Cheikh Anta Diop de Dakar (UCAD)", "description": "Algèbre linéaire, analyse, statistique descriptive et inférentielle, algorithmique et programmation." }
+    ],
+    "experiences_titre": "Expériences Complémentaires",
+    "experiences": [
+      { "periode": "2026 – 2027 • Poitiers", "titre": "Soutien Scolaire & Cours Particuliers", "lieu": "Mathématiques & Informatique — Poitiers", "description": "Accompagnement méthodologique d'élèves et d'étudiants, vulgarisation de concepts mathématiques et suivi personnalisé des progrès." },
+      { "periode": "Mai – Juin 2026 • Dakar", "titre": "Équipier Polyvalent", "lieu": "Hypermarché Exclusive, Dakar", "description": "Réception et vérification minutieuse des marchandises, respect des procédures qualité, accueil et service client." },
+      { "periode": "Février – Avril 2026 • Dakar", "titre": "Employé de Rayon", "lieu": "Auchan, Dakar", "description": "Réalisation d'inventaires précis, contrôle qualité et suivi rigoureux des dates limites de consommation (DLC)." }
+    ]
+  },
+  "contact": {
+    "surtitre": "Opportunité de stage dès Mai 2027",
+    "titre": "Me Contacter",
+    "intro": "Vous recherchez un stagiaire motivé en **Data Analyse ou Biostatistique** (6 semaines minimum à partir de mai 2027) ? Échangeons sur vos projets !",
+    "email": "ndiawndiaye417@gmail.com",
+    "telephone": "07 43 94 29 56",
+    "ville": "Poitiers (86000), France",
+    "mobilite": "Mobile sur toute la France pour le stage",
+    "encart_titre": "Disponibilité Stage M1",
+    "encart_texte": "Disponible à partir de **Mai 2027** pour une durée de **6 semaines minimum** (extensible selon convention). Domaines : Biostatistique, Recherche Clinique, Épidémiologie, Data Science & Environnement.",
+    "formspree": ""
+  },
+  "cv": {
+    "titre": "Recherche de stage : Data Analyste / Biostatistique (6 semaines dès Mai 2027)",
+    "localisation": "Poitiers (86000) — Mobilité France",
+    "accroche": "Étudiant en **Master 1 Statistique et Données du Vivant** à l'Université de Poitiers, doté d'une solide formation en mathématiques appliquées et informatique. Compétent en analyse statistique, modélisation et programmation (**R, Python, SQL, SAS**), je recherche un stage d'au moins six semaines dès mai 2027 pour valoriser des données biologiques ou de santé.",
+    "rubriques": [
+      { "titre": "Biostatistique & Analyse", "lignes": ["Modélisation statistique", "Analyse multivariée (ACP, AFC, ACM)", "Régression généralisée (Poisson robuste)", "Épidémiologie & Échantillonnage", "Analyse prédictive"] },
+      { "titre": "Programmation & Outils", "lignes": ["**R** (FactoMineR, factoextra, R Markdown)", "**Python** (NumPy, SciPy, pandas)", "**SAS**, **SQL** (MCD/MPD), MATLAB", "LaTeX, Excel, Canva"] },
+      { "titre": "Langues", "lignes": ["Français : Courant", "Wolof : Langue maternelle", "Anglais : Intermédiaire (B1 en cours)"] }
+    ]
+  }
+}

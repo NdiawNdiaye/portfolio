@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ndiaw Ndiaye | Portfolio — Data Analyste & Biostatisticien (M1 STDV)</title>
+    <meta name="description" content="Portfolio de Ndiaw Ndiaye, étudiant en Master 1 Statistique et Données du Vivant à l'Université de Poitiers. Recherche de stage Data Analyste / Biostatisticien dès mai 2027.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Styles personnalisés pour les animations, barres de défilement et impression CV */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hero-grid-bg {
+            background-image: radial-gradient(rgba(13, 148, 136, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .dark .hero-grid-bg {
+            background-image: radial-gradient(rgba(52, 211, 153, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-slow {
+            animation: pulseSlow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Styles spécifiques pour l'impression du CV depuis la modale */
+        @page { size: A4; margin: 12mm; }
+        @media print {
+            html, body { background: white !important; }
+            body * {
+                visibility: hidden;
+            }
+            #cv-printable-area, #cv-printable-area * {
+                visibility: visible;
+            }
+            #cv-printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: #0f172a !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                zoom: 0.88;
+            }
+            #cv-modal, #cv-modal > div {
+                position: static !important;
+                display: block !important;
+                max-height: none !important;
+                overflow: visible !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+            header, section, footer, #project-modal, #apercu-bandeau { display: none !important; }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 dark:bg-navy-900 dark:text-slate-100 transition-colors duration-300 antialiased">
+
+    <!-- ==================== NAVIGATION FIXE ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav bg-white/85 dark:bg-navy-900/85 border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Identité -->
+                <a href="#accueil" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-navy-800 to-bio-600 flex items-center justify-center text-white font-bold font-mono text-sm shadow-md group-hover:scale-105 transition-transform"><span data-t="general.initiales"></span>
+                    </div>
+                    <div>
+                        <span data-t="general.nom" class="font-bold text-slate-900 dark:text-white tracking-tight text-base sm:text-lg"></span>
+                        <span data-t="general.badge" class="hidden sm:inline-block ml-2 text-xs font-mono px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/60 text-bio-600 dark:text-bio-400 border border-teal-200/60 dark:border-teal-800/60"></span>
+                    </div>
+                </a>
+
+                <!-- Liens de navigation Desktop -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
+                    <a href="#accueil" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-bio-600 dark:hover:text-bio-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition">Accueil</a>
+                    <a href="#apropos" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-bio-600 dark:hover:text-bio-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition">À propos</a>
+                    <a href="#competences" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-bio-600 dark:hover:text-bio-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition">Compétences</a>
+                    <a href="#projets" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-bio-600 dark:hover:text-bio-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition">Projets</a>
+                    <a href="#parcours" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-bio-600 dark:hover:text-bio-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition">Parcours & Expériences</a>
+                    <a href="#contact" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-bio-600 dark:hover:text-bio-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition">Contact</a>
+                </nav>
+
+                <!-- Bouton Thème Sombre & Menu Mobile -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" aria-label="Basculer le thème clair ou sombre" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition focus:outline-none focus:ring-2 focus:ring-bio-600">
+                        <i id="theme-icon-dark" class="fa-solid fa-moon text-sm"></i>
+                        <i id="theme-icon-light" class="fa-solid fa-sun text-sm hidden text-amber-400"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        <i class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#accueil" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Accueil</a>
+            <a href="#apropos" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">À propos</a>
+            <a href="#competences" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Compétences</a>
+            <a href="#projets" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projets</a>
+            <a href="#parcours" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Parcours & Expériences</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <!-- ==================== 1. SECTION HERO (ACCUEIL) ==================== -->
+    <section id="accueil" class="relative pt-24 pb-16 md:pt-32 md:pb-24 hero-grid-bg overflow-hidden">
+        <!-- Halo lumineux décoratif -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-bio-600/15 dark:bg-bio-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-navy-800/10 dark:bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Colonne Texte (7 colonnes sur desktop) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Badge de disponibilité -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-bio-400 text-xs sm:text-sm font-medium shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-bio-500 animate-pulse-slow"></span>
+                        <span data-t="accueil.disponibilite"></span>
+                    </div>
+
+                    <!-- Nom et Titre -->
+                    <div class="space-y-3">
+                        <h1 data-t="general.nom" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-navy-900 dark:text-white leading-tight"></h1>
+                        <h2 data-t="accueil.sous_titre" class="text-lg sm:text-xl lg:text-2xl font-semibold text-slate-700 dark:text-slate-200 leading-snug"></h2>
+                    </div>
+
+                    <p data-t="accueil.texte" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed whitespace-pre-line"></p>
+
+                    <!-- Boutons d'action -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#projets" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-900 dark:bg-bio-600 dark:hover:bg-bio-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-navy-800/20 dark:shadow-bio-600/20 transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>Voir mes projets</span>
+                        </a>
+                        
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-semibold text-sm sm:text-base border border-slate-300 dark:border-slate-700 shadow-sm transition transform hover:-translate-y-0.5">
+                            <i class="fa-regular fa-paper-plane text-bio-600 dark:text-bio-400"></i>
+                            <span>Me contacter</span>
+                        </a>
+
+                        <button onclick="openCVModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-teal-50/90 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/70 text-teal-800 dark:text-bio-400 font-semibold text-sm sm:text-base border border-teal-200 dark:border-teal-800 transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            <span>Télécharger mon CV (Résumé)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Colonne Photo de Portrait (5 colonnes sur desktop) -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-sm sm:max-w-md">
+                        <!-- Cadre décoratif arrière -->
+                        <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-navy-800 to-bio-500 opacity-20 dark:opacity-30 blur-lg"></div>
+                        
+                        <!-- Carte contenant la photo -->
+                        <div class="relative rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-xl p-3 sm:p-4">
+                            <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-navy-950">
+                                <img 
+                                    id="photo" alt="" 
+                                    class="w-full h-full object-cover object-top"
+                                >
+                            </div>
+
+                            </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. SECTION À PROPOS ==================== -->
+    <section id="apropos" class="py-16 md:py-24 bg-white dark:bg-navy-950/50 border-y border-slate-200/70 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span data-t="a_propos.surtitre" class="text-xs font-mono font-semibold uppercase tracking-wider text-bio-600 dark:text-bio-400"></span>
+                <h2 data-t="a_propos.titre" class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight"></h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div id="apropos-texte" class="lg:col-span-7 space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed"></div>
+                <div id="points-forts" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SECTION COMPÉTENCES ==================== -->
+    <section id="competences" class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span data-t="competences.surtitre" class="text-xs font-mono font-semibold uppercase tracking-wider text-bio-600 dark:text-bio-400"></span>
+                <h2 data-t="competences.titre" class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight"></h2>
+                <p data-t="competences.intro" class="mt-3 text-slate-600 dark:text-slate-300"></p>
+            </div>
+
+            <div id="cartes-competences" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SECTION PROJETS UNIVERSITAIRES ==================== -->
+    <section id="projets" class="py-16 md:py-24 bg-white dark:bg-navy-950/50 border-y border-slate-200/70 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <span data-t="projets.surtitre" class="text-xs font-mono font-semibold uppercase tracking-wider text-bio-600 dark:text-bio-400"></span>
+                    <h2 data-t="projets.titre" class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight"></h2>
+                    <p data-t="projets.intro" class="mt-3 text-slate-600 dark:text-slate-300"></p>
+                </div>
+
+                <!-- Filtres par catégorie -->
+                <div class="flex flex-wrap gap-2" id="project-filters"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8" id="projects-grid"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SECTION PARCOURS & EXPÉRIENCES ==================== -->
+    <section id="parcours" class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span data-t="parcours.surtitre" class="text-xs font-mono font-semibold uppercase tracking-wider text-bio-600 dark:text-bio-400"></span>
+                <h2 data-t="parcours.titre" class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight"></h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-navy-800 dark:bg-bio-600 text-white flex items-center justify-center"><i class="fa-solid fa-user-graduate"></i></div>
+                        <h3 data-t="parcours.formation_titre" class="text-xl font-bold text-navy-900 dark:text-white"></h3>
+                    </div>
+                    <div id="liste-formation" class="relative border-l-2 border-bio-600/40 dark:border-bio-500/40 ml-4 space-y-8"></div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-bio-600 text-white flex items-center justify-center"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3 data-t="parcours.experiences_titre" class="text-xl font-bold text-navy-900 dark:text-white"></h3>
+                    </div>
+                    <div id="liste-experiences" class="relative border-l-2 border-bio-600/40 dark:border-bio-500/40 ml-4 space-y-8"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. SECTION CONTACT ==================== -->
+    <section id="contact" class="py-16 md:py-24 bg-white dark:bg-navy-950/60 border-t border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span data-t="contact.surtitre" class="text-xs font-mono font-semibold uppercase tracking-wider text-bio-600 dark:text-bio-400"></span>
+                <h2 data-t="contact.titre" class="mt-2 text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight"></h2>
+                <p data-t="contact.intro" class="mt-3 text-slate-600 dark:text-slate-300"></p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+                
+                <!-- Coordonnées directes (5 colonnes) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 space-y-5">
+                        <!-- Email avec bouton Copier -->
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-bio-600/15 dark:bg-bio-500/20 text-bio-600 dark:text-bio-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-mono uppercase text-slate-400">Email</div>
+                                    <a data-t="contact.email" id="email-text" class="text-sm sm:text-base font-semibold text-navy-900 dark:text-white hover:text-bio-600 dark:hover:text-bio-400 break-all"></a>
+                                </div>
+                            </div>
+                            <button onclick="copyEmail()" id="copy-email-btn" title="Copier l'adresse email" class="shrink-0 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 hover:bg-teal-50 dark:hover:bg-teal-900/50 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 text-xs font-medium transition flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copy-btn-label">Copier</span>
+                            </button>
+                        </div>
+
+                        <!-- Téléphone -->
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-navy-800/10 dark:bg-blue-500/20 text-navy-800 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-mono uppercase text-slate-400">Téléphone</div>
+                                <a id="tel-lien" data-t="contact.telephone" class="text-sm sm:text-base font-semibold text-navy-900 dark:text-white hover:text-bio-600 dark:hover:text-bio-400"></a>
+                            </div>
+                        </div>
+
+                        <!-- Localisation -->
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-mono uppercase text-slate-400">Localisation & Mobilité</div>
+                                <div data-t="contact.ville" class="text-sm sm:text-base font-semibold text-navy-900 dark:text-white"></div>
+                                <div data-t="contact.mobilite" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Encart récapitulatif stage -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 text-white shadow-md">
+                        <div class="flex items-center gap-2 text-bio-400 font-mono text-xs uppercase font-semibold mb-2">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span data-t="contact.encart_titre"></span>
+                        </div>
+                        <p data-t="contact.encart_texte" class="text-sm text-slate-200 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Formulaire de contact interactif (7 colonnes) -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 shadow-sm space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Nom & Prénom *</label>
+                                <input type="text" id="sender-name" required placeholder="Ex. Dr. Camille Laurent" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-bio-600">
+                            </div>
+                            <div>
+                                <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Email professionnel *</label>
+                                <input type="email" id="sender-email" required placeholder="camille.laurent@organisme.fr" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-bio-600">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="sender-org" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Entreprise / Laboratoire / Institution</label>
+                            <input type="text" id="sender-org" placeholder="Ex. CHU de Poitiers, INSERM, CRO, Entreprise..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-bio-600">
+                        </div>
+
+                        <div>
+                            <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Message / Proposition de stage *</label>
+                            <textarea id="sender-message" rows="4" required placeholder="Bonjour, nous souhaiterions échanger avec vous concernant une opportunité de stage..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-bio-600"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-900 dark:bg-bio-600 dark:hover:bg-bio-500 text-white font-semibold text-sm shadow-md transition">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Envoyer le message</span>
+                            </button>
+                            <span class="text-xs text-slate-400">* Champs obligatoires</span>
+                        </div>
+
+                        <div id="form-feedback" role="status" class="hidden p-4 rounded-xl border text-sm"></div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-8 bg-slate-100 dark:bg-navy-950 border-t border-slate-200 dark:border-slate-800 text-center sm:text-left">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <div data-t="general.pied_de_page"></div>
+            <div class="flex items-center gap-3 font-mono text-xs">
+                
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALE 1 : DÉTAILS & MÉTHODOLOGIE PROJET ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xl p-6 sm:p-8">
+            <button onclick="closeProjectModal()" aria-label="Fermer la fenêtre" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modal-project-badge" class="inline-block px-3 py-1 rounded-full text-xs font-mono font-semibold bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-bio-400 mb-3"></div>
+            <h3 id="modal-project-title" class="text-2xl font-bold text-navy-900 dark:text-white pr-8"></h3>
+            <p id="modal-project-meta" class="text-sm font-medium text-bio-600 dark:text-bio-400 mt-1 mb-5"></p>
+
+            <div class="space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div>
+                    <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">Contexte & Objectifs</h4>
+                    <p id="modal-project-context"></p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">Méthodologie & Étapes clés</h4>
+                    <ul id="modal-project-steps" class="list-disc pl-5 space-y-1.5"></ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">Compétences & Outils mobilisés</h4>
+                    <div id="modal-project-tools" class="flex flex-wrap gap-2 pt-1"></div>
+                </div>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-slate-200 dark:border-slate-700 flex justify-end">
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-navy-800 dark:bg-bio-600 text-white text-sm font-semibold hover:opacity-90 transition">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE 2 : APERÇU IMPRIMABLE DU CV ==================== -->
+    <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl">
+            
+            <!-- Barre d'actions de la modale CV (masquée à l'impression) -->
+            <div class="no-print sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+                <span class="text-sm font-semibold text-slate-800 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-bio-600"></i>
+                    <span>Aperçu du CV</span>
+                </span>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-bio-600 hover:bg-bio-500 text-white text-xs sm:text-sm font-semibold shadow transition">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Imprimer / Enregistrer en PDF</span>
+                    </button>
+                    <button onclick="closeCVModal()" aria-label="Fermer l'aperçu du CV" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenu du CV (zone imprimable) -->
+            <div id="cv-printable-area" class="p-6 sm:p-10 bg-white text-slate-800 space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS JAVASCRIPT ==================== -->
+    <script src="site.js"></script>
+</body>
+</html>

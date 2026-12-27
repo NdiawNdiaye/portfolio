@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Modifier mon portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--encre:#0f172a;--gris:#475569;--trait:#cbd5e1;--fond:#f1f5f9;--vert:#0f766e;--bleu:#1e3a8a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 Montserrat,sans-serif;color:var(--encre);background:var(--fond)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--trait)}
+.barre,main{max-width:900px;margin:auto;padding:14px 20px}
+.barre{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+h1{font-size:18px;margin:0;flex:1 1 220px}
+#etat{display:block;font-size:13px;font-weight:500;color:var(--gris)}
+button,.btn{font:600 14px Montserrat,sans-serif;padding:10px 16px;border-radius:8px;border:1px solid var(--trait);background:#fff;color:var(--encre);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover{background:var(--fond)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #5eead4;outline-offset:1px}
+.fort{background:var(--vert);border-color:var(--vert);color:#fff}.fort:hover{background:#115e59}
+details.section{background:#fff;border:1px solid var(--trait);border-radius:12px;margin:12px 0}
+details.section>summary{padding:16px 20px;font-weight:700;font-size:17px;cursor:pointer}
+.corps{padding:0 20px 20px}
+.champ{margin:14px 0}
+label,.legende{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.aide{font-size:13px;color:var(--gris);margin:0 0 6px}
+input,textarea{width:100%;font:15px/1.5 Montserrat,sans-serif;padding:10px 12px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:var(--encre)}
+textarea{resize:vertical}
+details.item{border:1px solid var(--trait);border-radius:10px;margin:8px 0;background:#f8fafc}
+details.item>summary{padding:11px 14px;font-weight:600;cursor:pointer}
+details.item>div{padding:0 14px 14px}
+.outils{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.outils button{padding:7px 12px;font-size:13px}
+.suppr{color:#b91c1c}
+dialog{border:0;border-radius:14px;padding:26px;max-width:560px;width:calc(100% - 32px);color:var(--encre)}
+dialog::backdrop{background:rgba(15,23,42,.6)}
+dialog h2{margin:0 0 10px;font-size:20px}dialog li{margin:10px 0}
+.pied{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+@media(max-width:600px){.barre button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<header><div class="barre">
+  <h1>Modifier mon portfolio<span id="etat" role="status">Chargement…</span></h1>
+  <button id="annuler" hidden>Annuler mes changements</button>
+  <button id="apercu">Aperçu</button>
+  <button id="publier" class="fort">Publier</button>
+</div></header>
+<main>
+  <p class="aide">Pour mettre un mot en gras, écris <b>**mot**</b>. Pour le mettre en couleur, écris <b>==mot==</b>.</p>
+  <div id="formulaire"></div>
+  <p class="aide">Autre possibilité : <button id="ouvrir" style="padding:5px 10px;font-size:13px">ouvrir un contenu.json</button> enregistré sur ton ordinateur.</p>
+  <input type="file" id="fichier" accept=".json,application/json" hidden aria-label="Fichier contenu.json">
+</main>
+<dialog id="boite">
+  <h2>Publier les changements</h2>
+  <ol id="etapes-github">
+    <li>Clique sur le bouton vert : le contenu est copié et GitHub s'ouvre.</li>
+    <li>Clique dans le texte, puis fais <b>Ctrl+A</b> et <b>Ctrl+V</b> (Cmd sur Mac) pour tout remplacer.</li>
+    <li>Clique sur <b>Commit changes</b>. Le site est à jour après une à deux minutes.</li>
+  </ol>
+  <p id="hors-github" hidden>Télécharge le fichier, puis envoie-le sur ton dépôt GitHub à la place de l'ancien <b>contenu.json</b>.</p>
+  <p id="info-copie" class="aide" role="status"></p>
+  <div class="pied"><button id="fermer">Fermer</button><button id="telecharger">Télécharger contenu.json</button><button id="copier" class="fort">Copier et ouvrir GitHub</button></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id), CLE='brouillon-portfolio', BASE='base-portfolio';
+const NOMS={general:'Général',accueil:'Accueil',a_propos:'À propos',competences:'Compétences et langues',projets:'Projets',parcours:'Formation et expériences',contact:'Contact',cv:'CV',
+initiales:'Initiales du logo',titre_onglet:"Titre de l'onglet du navigateur",pied_de_page:'Bas de page',disponibilite:'Bandeau de disponibilité',sous_titre:'Sous-titre',surtitre:'Petit titre au-dessus',icone:'Icône',points_forts:'Points forts',cartes:'Cartes de compétences',principales:'Compétences mises en avant',autres:'Autres compétences',langues_titre:'Titre de la carte Langues',langues_sous_titre:'Sous-titre de la carte Langues',langues:'Langues',niveau:'Niveau',pourcentage:'Remplissage de la barre (0 à 100)',liste:'Mes projets',categorie:'Catégorie',etiquette:'Étiquette sur la carte',etablissement:'Établissement',rapport_drive:'Lien du rapport',etapes:'Étapes de la méthodologie',contexte:'Contexte et objectifs',resume_cv:'Résumé pour le CV',formation_titre:'Titre de la colonne Formation',formation:'Formations',experiences_titre:'Titre de la colonne Expériences',experiences:'Expériences',periode:'Période',telephone:'Téléphone',mobilite:'Mobilité',encart_titre:"Titre de l'encart bleu",encart_texte:"Texte de l'encart bleu",formspree:'Code Formspree (facultatif)',rubriques:'Rubriques de la colonne gauche',lignes:'Lignes',intro:'Introduction',photo:'Fichier de la photo'};
+const AIDES={photo:'Pour changer de photo, envoie sur GitHub une image du même nom.',categorie:'Crée le bouton de filtre. Écris-la exactement pareil pour regrouper des projets.',etiquette:'Vide : la catégorie est utilisée.',rapport_drive:"Colle le lien de partage Google Drive. Le fichier doit être partagé avec « Tous les utilisateurs disposant du lien ».",icone:'Nom anglais pris sur fontawesome.com, par exemple : dna, code, database, chart-line.',resume_cv:'Vide : le projet n\'apparaît pas dans le CV.',formspree:"Avec un code, les messages arrivent directement dans ta boîte mail. Vide : le site ouvre la messagerie du visiteur.",titre_points:'{nb_projets} est remplacé par le nombre de projets.'};
+const LISTES_TEXTE=['paragraphes','principales','autres','outils','etapes','lignes'];
+const nom=k=>NOMS[k]||(k[0].toUpperCase()+k.slice(1).replace(/_/g,' '));
+let D, publie, n=0;
+const lire=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const mettre=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
+const texteJSON=()=>JSON.stringify(D,null,2)+'\n';
+function etat(){const diff=JSON.stringify(D)!==publie;$('annuler').hidden=!diff;$('etat').textContent=diff?'Changements pas encore publiés':'Aucun changement en attente'}
+function change(){mettre(CLE,JSON.stringify(D));mettre(BASE,publie);etat()}
+function el(t,p={},...e){const x=Object.assign(document.createElement(t),p);x.append(...e);return x}
+
+function champ(o,k,titreItem){
+  const v=o[k],id='c'+(++n),bloc=el('div',{className:'champ'}),lignes=Array.isArray(v);
+  bloc.append(el('label',{htmlFor:id,textContent:nom(k)}));
+  let aide=AIDES[k]||'';
+  if(String(v).includes('{nb_projets}'))aide=AIDES.titre_points;
+  if(lignes)aide='Un élément par ligne.';
+  if(aide)bloc.append(el('p',{className:'aide',textContent:aide,id:id+'a'}));
+  const long=lignes||String(v).length>90||['description','texte','contexte','accroche','intro','resume_cv'].includes(k);
+  const c=el(long?'textarea':'input',{id,value:lignes?v.join('\n'):v});
+  if(aide)c.setAttribute('aria-describedby',id+'a');
+  if(typeof v==='number'){c.type='number';c.min=0;c.max=100}
+  if(long){const total=lignes?v.reduce((s,l)=>s+Math.max(1,Math.ceil(l.length/85)),0)+1:Math.ceil(String(v).length/85)+1;c.rows=Math.min(16,Math.max(3,total))}
+  c.addEventListener('input',()=>{o[k]=lignes?c.value.split('\n').map(l=>l.trim()).filter(Boolean):typeof v==='number'?Number(c.value):c.value;if(titreItem&&['titre','nom'].includes(k))titreItem.textContent=c.value||'Sans titre';change()});
+  bloc.append(c);return bloc;
+}
+function vide(m){return Object.fromEntries(Object.entries(m).map(([k,v])=>[k,Array.isArray(v)?[]:typeof v==='number'?50:'']))}
+const MODELES={};
+function collection(o,k,chemin){
+  const bloc=el('div',{className:'champ'}),zone=el('div');
+  if(o[k][0])MODELES[chemin]=vide(o[k][0]);
+  const dessiner=ouvert=>{zone.replaceChildren(...o[k].map((it,i)=>{
+    const s=el('summary',{textContent:it.titre||it.nom||'Sans titre'}),corps=el('div');
+    remplir(corps,it,chemin,s);
+    const b=(t,f,off,cl='')=>{const x=el('button',{type:'button',textContent:t,disabled:off,className:cl});x.onclick=f;return x};
+    const bouger=d=>{const a=o[k];[a[i],a[i+d]]=[a[i+d],a[i]];change();dessiner(i+d)};
+    corps.append(el('div',{className:'outils'},b('Monter',()=>bouger(-1),i===0),b('Descendre',()=>bouger(1),i===o[k].length-1),b('Supprimer',()=>{if(confirm('Supprimer « '+(it.titre||it.nom||'Sans titre')+' » ?')){o[k].splice(i,1);change();dessiner()}},false,'suppr')));
+    const d=el('details',{className:'item',open:i===ouvert},s,corps);return d;
+  }))};
+  const ajout=pos=>{o[k][pos?'unshift':'push'](structuredClone(MODELES[chemin]||{titre:''}));change();const i=pos?0:o[k].length-1;dessiner(i);zone.children[i].querySelector('input,textarea')?.focus()};
+  const plus=el('button',{type:'button',textContent:'+ Ajouter'});plus.onclick=()=>ajout(['projets.liste','parcours.formation','parcours.experiences'].includes(chemin));
+  dessiner();bloc.append(el('span',{className:'legende',textContent:nom(k)}),zone,plus);return bloc;
+}
+function remplir(parent,o,chemin,titreItem){
+  for(const k of Object.keys(o)){
+    const v=o[k];
+    if(Array.isArray(v)&&!LISTES_TEXTE.includes(k))parent.append(collection(o,k,chemin+'.'+k));
+    else if(v===null||typeof v!=='object'||Array.isArray(v)){if(v===null)o[k]='';parent.append(champ(o,k,titreItem))}
+  }
+}
+function dessinerTout(){
+  const ouverts=[...document.querySelectorAll('details.section')].filter(d=>d.open).map(d=>d.dataset.k);
+  $('formulaire').replaceChildren(...Object.keys(D).map(k=>{const c=el('div',{className:'corps'});remplir(c,D[k],k);const d=el('details',{className:'section',open:ouverts.includes(k)},el('summary',{textContent:nom(k)}),c);d.dataset.k=k;return d}));
+  etat();
+}
+const valide=o=>o&&typeof o==='object'&&o.general&&o.projets&&Array.isArray(o.projets.liste);
+
+$('annuler').onclick=()=>{if(confirm('Revenir à la version en ligne ? Tes changements non publiés seront perdus.')){D=JSON.parse(publie);mettre(CLE,null);dessinerTout()}};
+$('apercu').onclick=()=>{if(mettre(CLE,JSON.stringify(D)))window.open('index.html?apercu=1','apercu');else alert("L'aperçu est bloqué par ce navigateur (navigation privée ?).")};
+$('ouvrir').onclick=()=>$('fichier').click();
+$('fichier').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!valide(o))throw 0;D=o;$("publier").disabled=$("apercu").disabled=false;publie??='';change();dessinerTout()}catch{alert("Ce fichier n'est pas un contenu.json valide.")}};
+
+// Adresse GitHub déduite de l'adresse du site : https://compte.github.io/depot/
+const m=location.hostname.match(/^([\w-]+)\.github\.io$/);
+const depot=location.pathname.split('/').slice(1,-1)[0]||(m&&m[0]);
+const urlGitHub=m?`https://github.com/${m[1]}/${depot}/edit/main/contenu.json`:'';
+if(!urlGitHub){$('etapes-github').hidden=true;$('hors-github').hidden=false;$('copier').hidden=true}
+$('publier').onclick=()=>{$('info-copie').textContent='';$('boite').showModal()};
+$('fermer').onclick=()=>$('boite').close();
+$('telecharger').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([texteJSON()],{type:'application/json'})),download:'contenu.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('copier').onclick=async()=>{try{await navigator.clipboard.writeText(texteJSON());$('info-copie').textContent='Contenu copié. Colle-le dans GitHub.';window.open(urlGitHub,'_blank')}catch{$('info-copie').textContent='La copie est bloquée. Utilise « Télécharger contenu.json ».'}};
+
+(async()=>{
+  try{
+    const r=await fetch('contenu.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+    const o=await r.json();publie=JSON.stringify(o);D=o;
+    const b=lire(CLE);
+    if(b&&b!==publie){
+      const p=JSON.parse(b);
+      // version en ligne modifiée ailleurs depuis ce brouillon : on demande
+      if(valide(p)&&(lire(BASE)===publie||confirm('Un brouillon non publié existe, mais le site en ligne a changé depuis. Reprendre le brouillon ?')))D=p;else mettre(CLE,null);
+    }
+    dessinerTout();
+  }catch{$('etat').textContent="contenu.json n'a pas pu être lu. Ouvre une copie avec le bouton en bas de page.";$('publier').disabled=$('apercu').disabled=true}
+})();
+</script>
+</body>
+</html>
